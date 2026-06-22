@@ -214,7 +214,7 @@ class BlenderCoD_Preferences( AddonPreferences ):
 # If it's there, reload everything
 if "bpy" in locals():
 	print( "Reloading pv_blender_cod...")
-	import imp
+	import importlib
 
 	modules = {
 		# pv_blender_cod
@@ -247,7 +247,7 @@ if "bpy" in locals():
 
 	for _mod in modules:
 		if _mod in locals():
-			imp.reload( modules[ _mod ] )	
+			importlib.reload( modules[ _mod ] )	
 else:
 	from . import import_xmodel, export_xmodel, import_xanim, export_xanim
 	from . import shared
