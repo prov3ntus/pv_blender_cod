@@ -35,7 +35,7 @@ from .pv_py_utils.stdlib import *
 bl_info = {
 	"name": "pv_blender_cod",
 	"author": "prov3ntus, shiversoftdev, Ma_rv, CoDEmanX, Flybynyt, SE2Dev",
-	"version": ( 0, 9, 0 ),
+	"version": ( 0, 9, 1 ),
 	"blender": ( 3, 0, 0 ),
 	"location": "File > Import  |  File > Export",
 	"description": "Import/Export XModels and XAnims",
@@ -214,7 +214,7 @@ class BlenderCoD_Preferences( AddonPreferences ):
 # If it's there, reload everything
 if "bpy" in locals():
 	print( "Reloading pv_blender_cod...")
-	import imp
+	import importlib
 
 	modules = {
 		# pv_blender_cod
@@ -247,7 +247,7 @@ if "bpy" in locals():
 
 	for _mod in modules:
 		if _mod in locals():
-			imp.reload( modules[ _mod ] )	
+			importlib.reload( modules[ _mod ] )	
 else:
 	from . import import_xmodel, export_xmodel, import_xanim, export_xanim
 	from . import shared
