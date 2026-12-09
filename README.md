@@ -1,6 +1,6 @@
 # pv_blender_cod
 
-A Blender (3.X to 4.X) plugin for importing/exporting XModels and XAnims for Call of Duty.
+A Blender 3, 4 and 5 plugin for importing/exporting XModels and XAnims for Call of Duty.
 
 The addon in blender is called "pv_blender_cod" in the addons window.
 
@@ -51,14 +51,14 @@ You can turn off auto-update checks in the plugin's settings.
 Like CoDMayaTools, you are notified if any warnings occured during an operation.
 The **first five** are shown on the pop-up.
 
-For more info about the warnings, open the console in Blender by going to the top left, click **Window --> Toggle System Console**.
+For more info about some warnings, open the console in Blender by going to the top left, click **Window --> Toggle System Console**.
 
 There will be descriptions of any warnings that occured. Only 5 show in the pop-up, but they all show in console. 
 You should copy the output of the console and include it when creating an issue.
 
 
 ### Vertex Color Fixes
-Fully preserves any vertex colours when importing / exporting XModels _(including alpha for material blending)_
+Fully preserves any vertex colours when importing / exporting XModels _including alpha for material blending_
 
 Note: Painting alpha vertex colours isn't possible in Blender 3.X. You'd wanna use a plugin for it instead, specifically an old version of VertexColorPlus that you can download [here](https://github.com/oRazeD/VertexColorsPlus/archive/6e4a9fb18e88449487fe1cd631e5c8ec2f7fbaa4.zip).
 
@@ -73,16 +73,15 @@ Therefore, you won't need VertexColorsPlus for Blender 4.X (the plugin doesn't e
 
 There are some things I still need to add to / fix with the plugin; they're all detailed here, in order of highest to least priority:
 
-- Look into XAnim importing & exporting and fix issues left by previous maintainers (and hence add 4.0+ support).
-- Drag n' drop support for importing XModel/XAnims
-- Get to the bottom of "Vertex normal is 0" once and for all
+- XAnim bugs on Blender 4+
+- Get to the bottom of "Vertex normal is 0" once and for all (I'll figure this out eventually lol)
 
 ---
 
-The aim for this plugin is to support all versions of Blender (3.X AND 4.X).
+The aim for this plugin is to support all versions of Blender above Blender 3 (major and minor).
 
-As aforementioned above, I haven't gotten around to fixing XAnims yet so please be patient until I do.
-_I've got a few other massive projects that I'm working on right now, and XAnim exporting work in Maya, so it's not a priority._
+As aforementioned above, I haven't gotten around to fixing any XAnim bugs yet so please be patient until I do.
+_I've got a few other massive projects that I'm working on right now, and XAnim exporting works in Maya, so it's not a priority for me._
 
 Other than that, please **let me know if you encounter a problem** by opening an issue [here](https://github.com/w4133d/pv_blender_cod/issues/new/choose), and I'll fix it **as soon as I can**!
 
@@ -103,6 +102,10 @@ Kurunvro - Tester
 
 ### Dependancies:
 
-This plugin uses the [Python LZ4](https://pypi.org/project/lz4/) library. It's packaged with the plugin.
+This plugin uses the [Python LZ4](https://pypi.org/project/lz4/) library, as well as the PyCoD library (and its upstream fix for xanim_bin notetracks iirc). They're both packaged with the plugin.
 
-ye
+### Contact Me:
+
+If you need any more help, have ideas or want to reach out, join DEVRAW's Discord server: https://discord.gg/83mHWAakDc
+
+Enjoy modding!
