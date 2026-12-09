@@ -17,7 +17,7 @@
 # ##### END GPL LICENSE BLOCK #####
 
 
-import traceback, bpy, os, sys, cProfile, pstats
+import traceback, bpy, os, sys
 
 from bpy.types import Operator, AddonPreferences
 from bpy.props import ( BoolProperty, IntProperty, FloatProperty,
@@ -35,7 +35,7 @@ from .pv_py_utils.stdlib import *
 bl_info = {
 	"name": "pv_blender_cod",
 	"author": "prov3ntus, shiversoftdev, Ma_rv, CoDEmanX, Flybynyt, SE2Dev",
-	"version": ( 0, 9, 1 ),
+	"version": ( 0, 9, 2 ),
 	"blender": ( 3, 0, 0 ),
 	"location": "File > Import  |  File > Export",
 	"description": "Import/Export XModels and XAnims",
@@ -731,17 +731,10 @@ class COD_MT_export_xmodel( bpy.types.Operator, ExportHelper ):
 		result = None
 
 		try:
-			results_path = 'M:/Black Ops III/steamapps/common/Call of Duty Black Ops III/model_export/_pv/_vtx_testingprofile_results.prof'
-			cProfile.runctx('export_xmodel.save(self, context,**self.as_keywords( ignore=ignore ) )', globals(), locals(), results_path)
-
-			p = pstats.Stats(results_path)
-			p.strip_dirs().sort_stats('time').print_stats(20) # Top 20 functions by cumulative time
-			p.sort_stats('cumulative').print_stats(20) # Top 20 functions by total time spent in them (and sub-calls)
-
-			# result = export_xmodel.save(
-			# 	self, context,
-			# 	**self.as_keywords( ignore=ignore ) # type: ignore
-			# )
+			result = export_xmodel.save(
+				self, context,
+				**self.as_keywords( ignore=ignore ) # type: ignore
+			)
 		except Exception as _e:
 			shared.add_warning(
 				"An error occured while exporting the XModel!\n"
